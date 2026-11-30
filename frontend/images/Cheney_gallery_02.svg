@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-23 | 大模型：Doubao -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2338"/>
+      <stop offset="70%" stop-color="#3f7f9c"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0.45" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+    <path d="M0 360 L180 210 L310 330 L430 180 L590 350 L720 240 L800 320 L800 600 L0 600 Z" fill="#0b1d2b"/>
+  <path d="M0 400 L160 290 L320 400 L470 300 L650 410 L800 330 L800 600 L0 600 Z" fill="#081620"/>
+  <path d="M430 180 L470 230 L430 250 L400 220 Z" fill="#dcecff" fill-opacity="0.55"/>
+  <path d="M180 210 L210 250 L170 262 L150 235 Z" fill="#dcecff" fill-opacity="0.4"/>
+  <g fill="#ffdca8" fill-opacity="0.5">
+    <circle cx="560" cy="120" r="3"/><circle cx="640" cy="90" r="2"/><circle cx="700" cy="140" r="3"/>
+    <circle cx="240" cy="110" r="2"/><circle cx="330" cy="70" r="2"/>
+  </g>
+  <rect width="800" height="600" fill="url(#shade)"/>
+  <rect x="48" y="486" width="6" height="60" fill="#ffdca8"/>
+  <text x="70" y="512" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="30" font-weight="700" fill="#ffffff">校园的清晨</text>
+  <text x="70" y="544" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" letter-spacing="2" fill="#cfe0f7">校园 · 李浩宇 24001010419</text>
+</svg>

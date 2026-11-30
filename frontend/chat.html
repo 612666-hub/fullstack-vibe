@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+  姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-29 | 大模型：Doubao（豆包）
+  AI 聊天页（功能 1）：多轮对话 + MySQL 历史记录 + 过长历史自动压缩
+  后端接口：POST /api/chat、GET /api/chat/sessions、GET /api/chat/sessions/:id/messages、DELETE /api/chat/sessions/:id
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊天 | 星云科技 · 全栈信息门户</title>
+  <link rel="icon" type="image/svg+xml" href="/images/Cheney_favicon.svg">
+  <link rel="stylesheet" href="css/Cheney_style.css">
+</head>
+<body>
+  <div class="Cheney_page">
+    <header class="Cheney_topbar">
+      <a class="Cheney_brand" href="index.html">
+        <span class="Cheney_brandDot"></span>
+        星云科技 · 全栈信息门户
+      </a>
+      <nav class="Cheney_navLinks">
+        <a class="Cheney_navLink" href="index.html">首页</a>
+        <a class="Cheney_navLink" href="database.html">数据库测试</a>
+        <a class="Cheney_navLink" href="news-list.html">科技新闻</a>
+        <a class="Cheney_navLink" href="gallery.html">图文列表</a>
+        <a class="Cheney_navLink Cheney_active" href="chat.html">AI 聊天</a>
+        <a class="Cheney_navLink" href="knowledge.html">知识库</a>
+        <a class="Cheney_navLink" href="harness.html">结构化抽取</a>
+        <a class="Cheney_navLink" href="news-ai.html">AI 摘要</a>
+      </nav>
+    </header>
+
+    <div class="Cheney_sectionHead">
+      <div>
+        <h2 class="Cheney_sectionTitle">AI 聊天助手</h2>
+        <p class="Cheney_sectionDesc">硅基流动 SiliconFlow · deepseek-ai/DeepSeek-V4-Flash · 会话与消息存入 MySQL，超过 12 条历史自动压缩成摘要</p>
+      </div>
+      <div class="Cheney_apiMeta">
+        <span id="Cheney_usageBadge" class="Cheney_pill">尚未对话</span>
+      </div>
+    </div>
+
+    <div class="Cheney_apiBar">
+      <span class="Cheney_apiLabel">后端接口</span>
+      <a class="Cheney_apiLink" href="/api/chat" target="_blank" rel="noopener">POST /api/chat</a>
+      <a class="Cheney_apiLink" href="/api/chat/sessions" target="_blank" rel="noopener">GET /api/chat/sessions</a>
+      <button class="Cheney_btn Cheney_btnGhost" id="Cheney_clearBtn" type="button">清空并新建会话</button>
+    </div>
+
+    <div class="Cheney_chatWrap">
+      <div class="Cheney_chatMain">
+        <!-- 历史会话 -->
+        <aside class="Cheney_sessionRail">
+          <div class="Cheney_sessionHead">
+            <span>历史会话</span>
+            <button class="Cheney_sessionNew" id="Cheney_newSessionBtn" type="button">+ 新会话</button>
+          </div>
+          <div class="Cheney_sessionList" id="Cheney_sessionList">
+            <div class="Cheney_metaText">加载中…</div>
+          </div>
+        </aside>
+
+        <!-- 聊天区 -->
+        <section class="Cheney_chatPanel">
+          <div class="Cheney_chatToolbar">
+            <div class="Cheney_field Cheney_chatSystem">
+              <label for="Cheney_systemInput">系统提示词（system）</label>
+              <input class="Cheney_input" id="Cheney_systemInput" type="text" value="你是一个有用的助手" autocomplete="off">
+            </div>
+            <div class="Cheney_field Cheney_chatTemp">
+              <label for="Cheney_tempRange">温度 temperature <strong id="Cheney_tempValue">0.7</strong></label>
+              <input type="range" id="Cheney_tempRange" min="0" max="1.5" step="0.1" value="0.7">
+            </div>
+          </div>
+
+          <!-- 压缩提示条 -->
+          <div class="Cheney_compressNote" id="Cheney_compressBox" style="display:none;"></div>
+
+          <div class="Cheney_chatMessages" id="Cheney_messages">
+            <div class="Cheney_msg Cheney_msgSys">
+              <span class="Cheney_msgAvatar">AI</span>
+              <div class="Cheney_msgBody">
+                <div class="Cheney_msgText">你好，我是星云科技的 AI 助手。对话会自动存入 MySQL，左侧可以回看历史会话；历史过长时后端会先压缩成摘要再请求大模型。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="Cheney_chatChips">
+            <button class="Cheney_chip" type="button">你好，请介绍一下你自己</button>
+            <button class="Cheney_chip" type="button">用三句话解释什么是 RESTful 接口</button>
+            <button class="Cheney_chip" type="button">帮我给这个全栈项目写一句宣传语</button>
+          </div>
+
+          <div class="Cheney_chatInputRow">
+            <textarea class="Cheney_textarea" id="Cheney_userInput" rows="2" placeholder="输入消息，Enter 发送，Shift + Enter 换行"></textarea>
+            <div class="Cheney_chatSendCol">
+              <button class="Cheney_btn" id="Cheney_sendBtn" type="button">发送</button>
+              <span class="Cheney_metaText" id="Cheney_chatStatus">就绪</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右侧：收发数据 -->
+      <aside class="Cheney_chatSide">
+        <div class="Cheney_card Cheney_chatStat">
+          <div class="Cheney_chatStatItem"><span>模型</span><strong id="Cheney_modelText">deepseek-ai/DeepSeek-V4-Flash</strong></div>
+          <div class="Cheney_chatStatItem"><span>轮次</span><strong id="Cheney_turnText">0</strong></div>
+          <div class="Cheney_chatStatItem"><span>Token</span><strong id="Cheney_tokenText">--</strong></div>
+          <div class="Cheney_chatStatItem"><span>耗时</span><strong id="Cheney_costText">--</strong></div>
+          <div class="Cheney_chatStatItem"><span>当前会话</span><strong id="Cheney_sessionText">--</strong></div>
+          <div class="Cheney_chatStatItem"><span>已压缩消息</span><strong id="Cheney_compressCountText">0</strong></div>
+        </div>
+
+        <div class="Cheney_card">
+          <div class="Cheney_jsonHead" style="padding:0 0 10px;border:none;background:none;">
+            <span class="Cheney_jsonTitle">上下文压缩摘要 <span>CHENEY_CHAT_SESSION</span></span>
+          </div>
+          <div class="Cheney_metaText" id="Cheney_summaryText">尚未触发压缩，历史原文会完整参与多轮对话。</div>
+        </div>
+
+        <div class="Cheney_jsonPanel">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">发送给大模型的数据 <span>POST /api/chat</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_reqJson">// 发送后显示实际请求体（model / messages / temperature）</pre>
+        </div>
+
+        <div class="Cheney_jsonPanel">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">从大模型接收到的数据 <span>JSON</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_respJson">// 回复后显示模型返回的完整 JSON（choices / usage）</pre>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="Cheney_footer">
+      <span><strong>李浩宇</strong> · 24001010419 · AI 聊天（硅基流动 SiliconFlow）</span>
+      <span>控制台同步打印：发送给大模型的数据 / 从大模型接收到的数据</span>
+    </footer>
+  </div>
+
+  <script src="js/Cheney_chat.js"></script>
+</body>
+</html>

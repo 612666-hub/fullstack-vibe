@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-23 | 大模型：Doubao（豆包）
+  步骤 4：数据库连接测试页，默认用户名 root、密码 root，成功与失败均有提示
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>数据库连接测试 | 星云科技 · 全栈信息门户</title>
+  <link rel="icon" type="image/svg+xml" href="/images/Cheney_favicon.svg">
+  <link rel="stylesheet" href="css/Cheney_style.css">
+</head>
+<body>
+  <div class="Cheney_page">
+    <header class="Cheney_topbar">
+      <a class="Cheney_brand" href="index.html">
+        <span class="Cheney_brandDot"></span>
+        星云科技 · 全栈信息门户
+      </a>
+      <nav class="Cheney_navLinks">
+        <a class="Cheney_navLink" href="index.html">首页</a>
+        <a class="Cheney_navLink Cheney_active" href="database.html">数据库测试</a>
+        <a class="Cheney_navLink" href="news-list.html">科技新闻</a>
+        <a class="Cheney_navLink" href="gallery.html">图文列表</a>
+        <a class="Cheney_navLink" href="chat.html">AI 聊天</a>
+        <a class="Cheney_navLink" href="knowledge.html">知识库</a>
+        <a class="Cheney_navLink" href="harness.html">结构化抽取</a>
+        <a class="Cheney_navLink" href="news-ai.html">AI 摘要</a>
+      </nav>
+    </header>
+
+    <div class="Cheney_sectionHead">
+      <div>
+        <h2 class="Cheney_sectionTitle">数据库连接测试</h2>
+        <p class="Cheney_sectionDesc">填写 MySQL 账号信息，点击按钮由后端真实建立连接并返回结果</p>
+      </div>
+      <p class="Cheney_sectionDesc">步骤 04 · MySQL 8.0</p>
+    </div>
+
+    <div class="Cheney_apiBar">
+      <span class="Cheney_apiLabel">后端接口</span>
+      <a class="Cheney_apiLink" href="/api/database/test" target="_blank" rel="noopener">POST /api/database/test</a>
+      <span class="Cheney_apiMeta">统一响应：{ code, msg, data }</span>
+    </div>
+
+    <section class="Cheney_card">
+      <form id="Cheney_dbForm" autocomplete="off">
+        <div class="Cheney_formGrid">
+          <div class="Cheney_field">
+            <label class="Cheney_label" for="Cheney_user">用户名</label>
+            <input class="Cheney_input" id="Cheney_user" name="user" type="text" value="root" placeholder="默认 root">
+          </div>
+          <div class="Cheney_field">
+            <label class="Cheney_label" for="Cheney_password">密码</label>
+            <input class="Cheney_input" id="Cheney_password" name="password" type="password" value="root" placeholder="默认 root">
+          </div>
+          <div class="Cheney_field">
+            <label class="Cheney_label" for="Cheney_host">主机地址</label>
+            <input class="Cheney_input" id="Cheney_host" name="host" type="text" value="127.0.0.1">
+          </div>
+          <div class="Cheney_field">
+            <label class="Cheney_label" for="Cheney_port">端口</label>
+            <input class="Cheney_input" id="Cheney_port" name="port" type="number" value="3306" min="1" max="65535">
+          </div>
+          <div class="Cheney_field">
+            <label class="Cheney_label" for="Cheney_database">数据库名</label>
+            <input class="Cheney_input" id="Cheney_database" name="database" type="text" value="cheney_fullstack">
+          </div>
+        </div>
+
+        <p class="Cheney_hint">提示：测试页默认 root / root；实际连接需与 MySQL 服务及 backend/.env 配置保持一致，否则会提示密码错误。</p>
+
+        <div class="Cheney_formActions">
+          <button class="Cheney_btn" id="Cheney_submitBtn" type="submit">连接数据库</button>
+          <button class="Cheney_btn Cheney_btnGhost" id="Cheney_resetBtn" type="button">恢复默认</button>
+          <span class="Cheney_hint" id="Cheney_formTip"></span>
+        </div>
+      </form>
+
+      <!-- 结果提示 -->
+      <div class="Cheney_result" id="Cheney_resultBox">
+        <div class="Cheney_resultTitle" id="Cheney_resultTitle"></div>
+        <ul class="Cheney_resultList" id="Cheney_resultList"></ul>
+      </div>
+    </section>
+
+    <!-- 接口原始返回 -->
+    <div class="Cheney_jsonPanel">
+      <div class="Cheney_jsonHead">
+        <span class="Cheney_jsonTitle">接口返回数据 <span>POST /api/database/test</span></span>
+        <span class="Cheney_metaText" id="Cheney_respTime">尚未请求</span>
+      </div>
+      <pre class="Cheney_jsonPre" id="Cheney_jsonOutput">// 点击「连接数据库」后，此处显示接口返回的 JSON</pre>
+    </div>
+
+    <footer class="Cheney_footer">
+      <span><strong>李浩宇</strong> · 24001010419 · 数据库连接测试</span>
+      <span>MySQL 8.0 · Node.js + Express · 端口 8419</span>
+    </footer>
+  </div>
+
+  <script src="js/Cheney_database.js"></script>
+</body>
+</html>

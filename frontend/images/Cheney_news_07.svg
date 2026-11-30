@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-23 | 大模型：Doubao -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a0b20"/>
+      <stop offset="100%" stop-color="#47205c"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0.35" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="700" cy="60" r="240" fill="#c9a0ff" fill-opacity="0.07"/>
+    <g stroke="#c9a0ff" stroke-opacity="0.28" stroke-width="2" fill="none">
+    <rect x="440" y="90" width="280" height="280" rx="14"/>
+    <path d="M440 180 H720"/><path d="M440 260 H720"/>
+    <path d="M560 90 V370"/>
+  </g>
+  <path d="M440 320 L720 120" stroke="#c9a0ff" stroke-opacity="0.5" stroke-width="3"/>
+  <rect x="520" y="180" width="100" height="80" fill="none" stroke="#c9a0ff" stroke-opacity="0.75" stroke-width="3"/>
+  <circle cx="700" cy="110" r="6" fill="#c9a0ff"/>
+  <rect width="800" height="500" fill="url(#fade)"/>
+  <text x="52" y="120" font-family="Consolas, monospace" font-size="86" font-weight="700" fill="#ffffff" fill-opacity="0.10">07</text>
+  <text x="54" y="322" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="40" font-weight="700" fill="#ffffff">智能驾驶感知</text>
+  <text x="56" y="362" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" letter-spacing="2" fill="#c9a0ff">智驾 · 算法</text>
+  <rect x="54" y="386" width="86" height="4" rx="2" fill="#c9a0ff"/>
+  <text x="54" y="438" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" fill="#b8cced">星云科技 · 全栈信息门户</text>
+</svg>

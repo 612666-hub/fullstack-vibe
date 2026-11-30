@@ -1,0 +1,14 @@
+# 姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-23 | 大模型：Doubao
+node_modules/
+.env
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# 本机 Node 软链接（仅本机有效，不纳入版本库）
+tools/
+# IDE 分享打包缓存与截图临时目录
+.trae-html-share-packages/
+.screenshots/

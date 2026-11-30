@@ -1,0 +1,1297 @@
+@charset "UTF-8";
+/* ============================================================
+   姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-23 | 大模型：Doubao（豆包）
+   全站统一样式：星云科技 · 全栈信息门户
+   所有类名统一以 Cheney_ 开头，原生 CSS，无任何第三方库
+   ============================================================ */
+
+/* ---------- 设计变量 ---------- */
+:root {
+  --Cheney-bg-deep: #050912;
+  --Cheney-bg: #0a1120;
+  --Cheney-panel: rgba(18, 28, 48, 0.72);
+  --Cheney-panel-solid: #0f1728;
+  --Cheney-line: rgba(126, 168, 255, 0.16);
+  --Cheney-line-strong: rgba(126, 168, 255, 0.34);
+  --Cheney-ink: #e8f0ff;
+  --Cheney-ink-soft: #a9bcda;
+  --Cheney-ink-mute: #7286a6;
+  --Cheney-cyan: #35e0d0;
+  --Cheney-cyan-deep: #0ea5a4;
+  --Cheney-blue: #4f8cff;
+  --Cheney-amber: #ffc75a;
+  --Cheney-red: #ff6b81;
+  --Cheney-green: #4ade80;
+  --Cheney-radius: 18px;
+  --Cheney-shadow: 0 24px 60px rgba(2, 8, 22, 0.55);
+  --Cheney-font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Segoe UI", system-ui, sans-serif;
+  --Cheney-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(79, 140, 255, 0.18), transparent 60%),
+    radial-gradient(900px 520px at 92% 8%, rgba(53, 224, 208, 0.12), transparent 58%),
+    linear-gradient(180deg, var(--Cheney-bg-deep) 0%, var(--Cheney-bg) 55%, #060b16 100%);
+  color: var(--Cheney-ink);
+  font-family: var(--Cheney-font);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- 全站画布背景（首页启用） ---------- */
+#Cheney_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.Cheney_page {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+
+/* ---------- 顶部导航栏 ---------- */
+.Cheney_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 999px;
+  /* 不使用 backdrop-filter，避免部分 Chromium 内核浏览器开启毛玻璃时渲染进程崩溃 */
+  background: rgba(10, 17, 32, 0.94);
+}
+
+.Cheney_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--Cheney-ink);
+  text-decoration: none;
+}
+
+.Cheney_brandDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--Cheney-cyan);
+  box-shadow: 0 0 0 4px rgba(53, 224, 208, 0.16), 0 0 18px rgba(53, 224, 208, 0.7);
+}
+
+.Cheney_navLinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.Cheney_navLink {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--Cheney-ink-soft);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.Cheney_navLink:hover { background: rgba(79, 140, 255, 0.16); color: var(--Cheney-ink); }
+.Cheney_navLink.Cheney_active { background: rgba(53, 224, 208, 0.14); color: var(--Cheney-cyan); }
+
+/* ---------- 首页 Hero ---------- */
+.Cheney_hero {
+  margin-top: 26px;
+  padding: 46px 40px 40px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(79, 140, 255, 0.14) 0%, rgba(53, 224, 208, 0.08) 48%, rgba(9, 15, 28, 0.9) 100%);
+  box-shadow: var(--Cheney-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.Cheney_hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  top: -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(53, 224, 208, 0.28), transparent 68%);
+}
+
+.Cheney_heroTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid rgba(53, 224, 208, 0.35);
+  border-radius: 999px;
+  background: rgba(53, 224, 208, 0.1);
+  color: var(--Cheney-cyan);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.Cheney_heroTitle {
+  margin: 20px 0 10px;
+  font-size: clamp(30px, 4.6vw, 52px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(100deg, #ffffff 0%, #c9e7ff 45%, var(--Cheney-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.Cheney_heroDesc {
+  margin: 0;
+  max-width: 680px;
+  color: var(--Cheney-ink-soft);
+  font-size: 16px;
+}
+
+/* 个人信息条 */
+.Cheney_profile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.Cheney_profileItem {
+  min-width: 170px;
+  padding: 14px 18px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 14px;
+  background: rgba(8, 14, 26, 0.62);
+}
+
+.Cheney_profileKey {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--Cheney-ink-mute);
+  margin-bottom: 4px;
+}
+
+.Cheney_profileValue {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--Cheney-ink);
+}
+
+.Cheney_profileValue.Cheney_accent { color: var(--Cheney-cyan); }
+
+/* ---------- 通用卡片 ---------- */
+.Cheney_card {
+  padding: 26px 28px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: var(--Cheney-radius);
+  background: rgba(18, 28, 48, 0.88);
+  box-shadow: 0 14px 40px rgba(2, 8, 22, 0.35);
+}
+
+.Cheney_sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 40px 2px 18px;
+}
+
+.Cheney_sectionTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.Cheney_sectionTitle::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--Cheney-cyan), rgba(53, 224, 208, 0));
+}
+
+.Cheney_sectionDesc {
+  margin: 0;
+  color: var(--Cheney-ink-mute);
+  font-size: 14px;
+}
+
+/* ---------- 首页导航卡片 ---------- */
+.Cheney_navGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.Cheney_navCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 24px 24px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(20, 32, 56, 0.85), rgba(9, 15, 28, 0.9));
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.Cheney_navCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--Cheney-line-strong);
+  box-shadow: 0 22px 50px rgba(2, 8, 22, 0.55), 0 0 0 1px rgba(53, 224, 208, 0.18) inset;
+}
+
+.Cheney_navCard::after {
+  content: "→";
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  font-size: 20px;
+  color: var(--Cheney-cyan);
+  opacity: 0.5;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.Cheney_navCard:hover::after { transform: translateX(6px); opacity: 1; }
+
+.Cheney_navIndex {
+  font-family: var(--Cheney-mono);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--Cheney-cyan);
+  opacity: 0.9;
+}
+
+.Cheney_navCardTitle {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.Cheney_navCardDesc {
+  margin: 0;
+  color: var(--Cheney-ink-soft);
+  font-size: 14px;
+  padding-right: 20px;
+}
+
+.Cheney_navCardPath {
+  margin-top: auto;
+  font-family: var(--Cheney-mono);
+  font-size: 12.5px;
+  color: var(--Cheney-ink-mute);
+  background: rgba(79, 140, 255, 0.08);
+  border: 1px dashed var(--Cheney-line);
+  border-radius: 8px;
+  padding: 4px 10px;
+  align-self: flex-start;
+}
+
+/* ---------- 按钮 ---------- */
+.Cheney_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 26px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--Cheney-cyan-deep), var(--Cheney-blue));
+  color: #061019;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 10px 26px rgba(53, 224, 208, 0.22);
+}
+
+.Cheney_btn:hover { filter: brightness(1.08); box-shadow: 0 14px 32px rgba(53, 224, 208, 0.3); }
+.Cheney_btn:active { transform: scale(0.97); }
+.Cheney_btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; filter: none; }
+
+.Cheney_btnGhost {
+  background: transparent;
+  border: 1px solid var(--Cheney-line-strong);
+  color: var(--Cheney-ink);
+  box-shadow: none;
+}
+
+.Cheney_btnGhost:hover { background: rgba(79, 140, 255, 0.12); box-shadow: none; }
+
+/* ---------- 表单 ---------- */
+.Cheney_formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 18px;
+}
+
+.Cheney_field { display: flex; flex-direction: column; gap: 7px; }
+
+.Cheney_label {
+  font-size: 13.5px;
+  color: var(--Cheney-ink-soft);
+  letter-spacing: 0.5px;
+}
+
+.Cheney_input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 12px;
+  background: rgba(5, 10, 20, 0.72);
+  color: var(--Cheney-ink);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Cheney_input:focus {
+  border-color: rgba(53, 224, 208, 0.6);
+  box-shadow: 0 0 0 3px rgba(53, 224, 208, 0.12);
+}
+
+.Cheney_hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--Cheney-ink-mute);
+}
+
+.Cheney_formActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* ---------- 结果提示 ---------- */
+.Cheney_result {
+  margin-top: 22px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--Cheney-line);
+  background: rgba(5, 10, 20, 0.6);
+  font-size: 14.5px;
+  color: var(--Cheney-ink-soft);
+  display: none;
+}
+
+.Cheney_result.Cheney_show { display: block; animation: Cheney_fadeUp 0.35s ease both; }
+.Cheney_result.Cheney_ok {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.08);
+  color: #b9f8cd;
+}
+.Cheney_result.Cheney_err {
+  border-color: rgba(255, 107, 129, 0.45);
+  background: rgba(255, 107, 129, 0.08);
+  color: #ffc3cb;
+}
+
+.Cheney_resultTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--Cheney-ink);
+}
+
+.Cheney_resultList {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.Cheney_resultList li { margin-bottom: 4px; }
+
+/* ---------- 接口地址条 ---------- */
+.Cheney_apiBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid var(--Cheney-line);
+  border-left: 4px solid var(--Cheney-cyan);
+  border-radius: 12px;
+  background: rgba(53, 224, 208, 0.06);
+  margin-bottom: 22px;
+}
+
+.Cheney_apiLabel {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--Cheney-ink-mute);
+}
+
+.Cheney_apiLink {
+  font-family: var(--Cheney-mono);
+  font-size: 14.5px;
+  color: var(--Cheney-cyan);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.Cheney_apiLink:hover { text-decoration: underline; }
+
+.Cheney_apiMeta {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--Cheney-ink-mute);
+}
+
+/* ---------- 科技新闻列表 ---------- */
+.Cheney_newsList {
+  display: grid;
+  gap: 16px;
+}
+
+.Cheney_newsItem {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 22px;
+  padding: 18px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(20, 32, 56, 0.7), rgba(8, 14, 26, 0.82));
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  animation: Cheney_fadeUp 0.45s ease both;
+}
+
+.Cheney_newsItem:hover { border-color: var(--Cheney-line-strong); transform: translateY(-3px); }
+
+.Cheney_newsThumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d1526;
+  border: 1px solid var(--Cheney-line);
+}
+
+.Cheney_newsThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.Cheney_newsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.Cheney_newsMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.Cheney_tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  background: rgba(79, 140, 255, 0.16);
+  border: 1px solid rgba(79, 140, 255, 0.3);
+  color: #a9c6ff;
+}
+
+.Cheney_metaText { font-size: 12.5px; color: var(--Cheney-ink-mute); }
+
+.Cheney_newsTitle {
+  margin: 2px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--Cheney-ink);
+}
+
+.Cheney_newsSummary {
+  margin: 0;
+  color: var(--Cheney-ink-soft);
+  font-size: 14.5px;
+}
+
+.Cheney_newsFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12.5px;
+  color: var(--Cheney-ink-mute);
+}
+
+.Cheney_newsId {
+  font-family: var(--Cheney-mono);
+  color: rgba(53, 224, 208, 0.75);
+}
+
+/* ---------- 图文网格 ---------- */
+.Cheney_galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.Cheney_galleryCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(20, 32, 56, 0.75), rgba(8, 14, 26, 0.85));
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  animation: Cheney_fadeUp 0.45s ease both;
+}
+
+.Cheney_galleryCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--Cheney-line-strong);
+  box-shadow: 0 22px 44px rgba(2, 8, 22, 0.5);
+}
+
+.Cheney_galleryPic {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0d1526;
+}
+
+.Cheney_galleryPic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.Cheney_galleryCard:hover .Cheney_galleryPic img { transform: scale(1.05); }
+
+.Cheney_galleryBadge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(5, 10, 20, 0.9);
+  border: 1px solid var(--Cheney-line-strong);
+  color: var(--Cheney-cyan);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.Cheney_galleryBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
+  flex: 1;
+}
+
+.Cheney_galleryTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.Cheney_galleryIntro {
+  margin: 0;
+  font-size: 14px;
+  color: var(--Cheney-ink-soft);
+}
+
+.Cheney_galleryFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 12px;
+  color: var(--Cheney-ink-mute);
+  border-top: 1px dashed var(--Cheney-line);
+}
+
+/* ---------- JSON 数据面板 ---------- */
+.Cheney_jsonPanel {
+  margin-top: 26px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(4, 8, 16, 0.82);
+}
+
+.Cheney_jsonHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--Cheney-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.Cheney_jsonTitle {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--Cheney-ink-soft);
+}
+
+.Cheney_jsonTitle span { color: var(--Cheney-cyan); font-family: var(--Cheney-mono); }
+
+.Cheney_jsonPre {
+  margin: 0;
+  padding: 16px 18px;
+  max-height: 360px;
+  overflow: auto;
+  font-family: var(--Cheney-mono);
+  font-size: 12.8px;
+  line-height: 1.7;
+  color: #b9d4ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- 加载与空态 ---------- */
+.Cheney_state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 54px 20px;
+  border: 1px dashed var(--Cheney-line-strong);
+  border-radius: 18px;
+  color: var(--Cheney-ink-mute);
+  text-align: center;
+  font-size: 14.5px;
+}
+
+.Cheney_spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(53, 224, 208, 0.18);
+  border-top-color: var(--Cheney-cyan);
+  animation: Cheney_spin 0.9s linear infinite;
+}
+
+/* ---------- 页脚 ---------- */
+.Cheney_footer {
+  margin-top: 50px;
+  padding-top: 22px;
+  border-top: 1px solid var(--Cheney-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.8px;
+  color: var(--Cheney-ink-mute);
+}
+
+.Cheney_footer strong { color: var(--Cheney-ink-soft); font-weight: 600; }
+
+/* ---------- 动画 ---------- */
+@keyframes Cheney_fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes Cheney_spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes Cheney_pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .Cheney_newsItem { grid-template-columns: 1fr; }
+  .Cheney_newsThumb { aspect-ratio: 16 / 9; max-height: 220px; }
+}
+
+@media (max-width: 720px) {
+  .Cheney_page { width: calc(100% - 24px); padding-top: 16px; }
+  .Cheney_hero { padding: 30px 22px 28px; border-radius: 22px; }
+  .Cheney_card { padding: 20px 18px; }
+  .Cheney_topbar { border-radius: 18px; padding: 12px 16px; }
+  .Cheney_profileItem { flex: 1 1 45%; min-width: 0; }
+  .Cheney_apiMeta { margin-left: 0; width: 100%; }
+  .Cheney_sectionHead { margin-top: 30px; }
+  .Cheney_galleryGrid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   步骤 7：AI 聊天页（硅基流动 SiliconFlow）
+   ============================================================ */
+.Cheney_chatWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.Cheney_chatPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: var(--Cheney-radius);
+  background: rgba(18, 28, 48, 0.88);
+  box-shadow: 0 14px 40px rgba(2, 8, 22, 0.35);
+}
+
+.Cheney_chatToolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 16px;
+  align-items: end;
+}
+
+.Cheney_chatTemp label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--Cheney-ink-soft);
+}
+
+.Cheney_chatTemp strong { color: var(--Cheney-cyan); font-weight: 600; }
+
+#Cheney_tempRange {
+  width: 100%;
+  accent-color: var(--Cheney-cyan);
+  height: 6px;
+  margin: 8px 0 2px;
+}
+
+.Cheney_chatMessages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 340px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 14px;
+  background: rgba(5, 10, 20, 0.6);
+}
+
+.Cheney_msg { display: flex; gap: 10px; align-items: flex-start; }
+.Cheney_msgUser { flex-direction: row-reverse; }
+
+.Cheney_msgAvatar {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #9fc2ff;
+  background: rgba(79, 140, 255, 0.18);
+  border: 1px solid rgba(79, 140, 255, 0.42);
+}
+
+.Cheney_msgUser .Cheney_msgAvatar {
+  color: var(--Cheney-cyan);
+  background: rgba(53, 224, 208, 0.16);
+  border-color: rgba(53, 224, 208, 0.46);
+}
+
+.Cheney_msgBody {
+  max-width: min(640px, 84%);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(18, 28, 48, 0.9);
+  border: 1px solid var(--Cheney-line);
+}
+
+.Cheney_msgUser .Cheney_msgBody {
+  background: rgba(53, 224, 208, 0.1);
+  border-color: rgba(53, 224, 208, 0.32);
+}
+
+.Cheney_msgError .Cheney_msgBody {
+  background: rgba(255, 107, 129, 0.1);
+  border-color: rgba(255, 107, 129, 0.42);
+  color: #ffc2cb;
+}
+
+.Cheney_msgText {
+  font-size: 14px;
+  line-height: 1.78;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.Cheney_msgText code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(79, 140, 255, 0.16);
+  color: #a9ccff;
+  font-family: var(--Cheney-mono);
+  font-size: 12.5px;
+}
+
+.Cheney_dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: var(--Cheney-cyan);
+  opacity: 0.35;
+  animation: Cheney_dotBlink 1.1s ease-in-out infinite;
+}
+.Cheney_dot:nth-child(2) { animation-delay: 0.18s; }
+.Cheney_dot:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes Cheney_dotBlink {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+.Cheney_chatChips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.Cheney_chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px dashed rgba(126, 168, 255, 0.35);
+  background: rgba(79, 140, 255, 0.08);
+  color: var(--Cheney-ink-soft);
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.Cheney_chip:hover {
+  color: var(--Cheney-cyan);
+  border-color: rgba(53, 224, 208, 0.5);
+  background: rgba(53, 224, 208, 0.1);
+}
+
+.Cheney_chatInputRow { display: flex; gap: 12px; align-items: flex-end; }
+
+.Cheney_textarea {
+  flex: 1;
+  min-height: 58px;
+  max-height: 140px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--Cheney-line);
+  background: rgba(5, 10, 20, 0.72);
+  color: var(--Cheney-ink);
+  font-family: var(--Cheney-font);
+  font-size: 14px;
+  line-height: 1.65;
+  resize: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.Cheney_textarea:focus {
+  outline: none;
+  border-color: rgba(53, 224, 208, 0.6);
+  box-shadow: 0 0 0 3px rgba(53, 224, 208, 0.12);
+}
+.Cheney_textarea::placeholder { color: var(--Cheney-ink-mute); }
+
+.Cheney_chatSendCol { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+
+.Cheney_chatSide {
+  position: sticky;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.Cheney_chatStat {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  padding: 18px 20px;
+}
+
+.Cheney_chatStatItem { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--Cheney-ink-mute); }
+.Cheney_chatStatItem strong { font-size: 13px; color: var(--Cheney-ink); word-break: break-all; }
+
+.Cheney_chatSide .Cheney_jsonPre { max-height: 260px; }
+
+@media (max-width: 980px) {
+  .Cheney_chatWrap { grid-template-columns: 1fr; }
+  .Cheney_chatToolbar { grid-template-columns: 1fr; }
+  .Cheney_chatSide { position: static; }
+}
+
+/* ============================================================
+   步骤 8：AI 四大功能页（聊天历史 / 知识库 RAG / 结构化抽取 / 新闻摘要）
+   ============================================================ */
+.Cheney_toolbarRow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.Cheney_grow { flex: 1; min-width: 0; }
+.Cheney_monoText { font-family: var(--Cheney-mono); font-size: 12px; color: var(--Cheney-ink-mute); }
+
+.Cheney_pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--Cheney-line);
+  background: rgba(79, 140, 255, 0.1);
+  color: var(--Cheney-ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.Cheney_pill.Cheney_pillOk { border-color: rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.1); color: #b9f8cd; }
+.Cheney_pill.Cheney_pillWarn { border-color: rgba(255, 199, 90, 0.4); background: rgba(255, 199, 90, 0.1); color: #ffe1a3; }
+.Cheney_pill.Cheney_pillBad { border-color: rgba(255, 107, 129, 0.4); background: rgba(255, 107, 129, 0.1); color: #ffc3cb; }
+
+/* ---------- 聊天：历史会话栏 ---------- */
+.Cheney_chatMain {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.Cheney_sessionRail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 16px;
+  background: rgba(18, 28, 48, 0.86);
+  max-height: 720px;
+}
+
+.Cheney_sessionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--Cheney-ink-mute);
+}
+
+.Cheney_sessionNew {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(53, 224, 208, 0.4);
+  background: rgba(53, 224, 208, 0.1);
+  color: var(--Cheney-cyan);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.Cheney_sessionNew:hover { background: rgba(53, 224, 208, 0.18); }
+
+.Cheney_sessionList { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 2px; }
+
+.Cheney_sessionItem {
+  position: relative;
+  padding: 10px 34px 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: rgba(5, 10, 20, 0.55);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.Cheney_sessionItem:hover { border-color: var(--Cheney-line-strong); }
+.Cheney_sessionItem.Cheney_active { border-color: rgba(53, 224, 208, 0.48); background: rgba(53, 224, 208, 0.08); }
+
+.Cheney_sessionTitle {
+  font-size: 13px;
+  color: var(--Cheney-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.Cheney_sessionMeta { margin-top: 3px; font-size: 11px; color: var(--Cheney-ink-mute); }
+
+.Cheney_sessionDel {
+  position: absolute;
+  right: 6px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--Cheney-line);
+  background: transparent;
+  color: var(--Cheney-ink-mute);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.Cheney_sessionDel:hover { color: #ffc3cb; border-color: rgba(255, 107, 129, 0.5); }
+
+.Cheney_compressNote {
+  padding: 10px 12px;
+  border: 1px dashed rgba(255, 199, 90, 0.42);
+  border-radius: 12px;
+  background: rgba(255, 199, 90, 0.07);
+  color: #ffe1a3;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.Cheney_compressNote strong { color: #ffd37a; }
+
+.Cheney_msgDim { opacity: 0.5; }
+
+/* ---------- AI 双栏布局 ---------- */
+.Cheney_aiGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.Cheney_colStack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+/* ---------- 知识库 ---------- */
+.Cheney_dropZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 18px;
+  border: 1px dashed var(--Cheney-line-strong);
+  border-radius: 14px;
+  background: rgba(5, 10, 20, 0.55);
+  color: var(--Cheney-ink-mute);
+  font-size: 13px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.Cheney_dropZone strong { font-size: 14.5px; color: var(--Cheney-ink); }
+.Cheney_dropZone.Cheney_drag { border-color: var(--Cheney-cyan); background: rgba(53, 224, 208, 0.08); color: var(--Cheney-cyan); }
+
+.Cheney_docList { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; max-height: 320px; overflow-y: auto; }
+
+.Cheney_docItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 10px;
+  background: rgba(5, 10, 20, 0.5);
+}
+.Cheney_docItem:hover { border-color: var(--Cheney-line-strong); }
+
+.Cheney_docIcon {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #9fc2ff;
+  background: rgba(79, 140, 255, 0.16);
+  border: 1px solid rgba(79, 140, 255, 0.4);
+}
+
+.Cheney_docInfo { flex: 1; min-width: 0; }
+.Cheney_docName { font-size: 13.5px; color: var(--Cheney-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.Cheney_docMeta { margin-top: 2px; font-size: 11.5px; color: var(--Cheney-ink-mute); }
+
+.Cheney_docDel {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--Cheney-line);
+  background: transparent;
+  color: var(--Cheney-ink-mute);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.Cheney_docDel:hover { color: #ffc3cb; border-color: rgba(255, 107, 129, 0.5); }
+
+.Cheney_answerBox {
+  padding: 16px 18px;
+  border-left: 3px solid var(--Cheney-cyan);
+  border-radius: 0 12px 12px 0;
+  background: rgba(53, 224, 208, 0.06);
+  color: var(--Cheney-ink);
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.Cheney_refItem {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 10px;
+  background: rgba(5, 10, 20, 0.5);
+}
+.Cheney_refHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--Cheney-ink-soft); }
+.Cheney_refText { margin-top: 4px; font-size: 12.5px; line-height: 1.7; color: var(--Cheney-ink-mute); }
+
+/* ---------- 结构化抽取 ---------- */
+.Cheney_sentimentHero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 14px;
+  background: rgba(5, 10, 20, 0.55);
+}
+.Cheney_sentimentValue { font-size: 24px; font-weight: 800; letter-spacing: 0.5px; }
+.Cheney_sentimentValue.Cheney_pos { color: var(--Cheney-green); }
+.Cheney_sentimentValue.Cheney_neg { color: var(--Cheney-red); }
+.Cheney_sentimentValue.Cheney_neu { color: var(--Cheney-amber); }
+
+.Cheney_meter { flex: 1; min-width: 180px; }
+.Cheney_meterLabel { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--Cheney-ink-mute); }
+.Cheney_meterTrack { margin-top: 6px; height: 8px; border-radius: 999px; background: rgba(126, 168, 255, 0.14); overflow: hidden; }
+.Cheney_meterFill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--Cheney-cyan), var(--Cheney-blue)); transition: width 0.5s ease; }
+
+.Cheney_aspectRow {
+  display: grid;
+  grid-template-columns: 96px 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--Cheney-line);
+  font-size: 12.5px;
+  color: var(--Cheney-ink-soft);
+}
+.Cheney_aspectRow:last-child { border-bottom: none; }
+
+.Cheney_tagList { display: flex; flex-wrap: wrap; gap: 6px; }
+.Cheney_tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--Cheney-line);
+  background: rgba(79, 140, 255, 0.12);
+  color: var(--Cheney-ink-soft);
+  font-size: 12px;
+}
+.Cheney_tag.Cheney_pillBad { border-color: rgba(255, 107, 129, 0.4); background: rgba(255, 107, 129, 0.1); color: #ffc3cb; }
+
+.Cheney_entityGroup { margin-top: 10px; }
+.Cheney_entityGroup:first-child { margin-top: 0; }
+.Cheney_entityKey { margin-bottom: 5px; font-size: 12px; color: var(--Cheney-ink-mute); letter-spacing: 0.5px; }
+
+.Cheney_issueList { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: #ffe1a3; line-height: 1.7; }
+.Cheney_issueList li { margin-bottom: 3px; }
+
+/* ---------- 新闻摘要 ---------- */
+.Cheney_pickList { display: flex; flex-direction: column; gap: 8px; max-height: 430px; overflow-y: auto; padding-right: 2px; }
+
+.Cheney_pickItem {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--Cheney-line);
+  border-radius: 12px;
+  background: rgba(5, 10, 20, 0.5);
+  color: var(--Cheney-ink-soft);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.Cheney_pickItem:hover { border-color: var(--Cheney-line-strong); }
+.Cheney_pickItem.Cheney_active { border-color: rgba(53, 224, 208, 0.5); background: rgba(53, 224, 208, 0.08); color: var(--Cheney-ink); }
+.Cheney_pickTitle { font-size: 13.5px; font-weight: 600; }
+.Cheney_pickMeta { margin-top: 4px; font-size: 11.5px; color: var(--Cheney-ink-mute); }
+
+.Cheney_kpiGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; }
+.Cheney_kpi { padding: 12px 14px; border: 1px solid var(--Cheney-line); border-radius: 12px; background: rgba(5, 10, 20, 0.5); }
+.Cheney_kpiKey { font-size: 11.5px; letter-spacing: 1px; color: var(--Cheney-ink-mute); }
+.Cheney_kpiValue { margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--Cheney-ink); }
+
+.Cheney_bulletList { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.85; color: var(--Cheney-ink-soft); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1180px) {
+  .Cheney_chatMain { grid-template-columns: 190px minmax(0, 1fr); }
+}
+
+@media (max-width: 1020px) {
+  .Cheney_chatMain { grid-template-columns: 1fr; }
+  .Cheney_sessionRail { max-height: none; }
+  .Cheney_sessionList { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }
+  .Cheney_sessionItem { min-width: 178px; }
+  .Cheney_aiGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .Cheney_aspectRow { grid-template-columns: 1fr; gap: 3px; }
+  .Cheney_kpiGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

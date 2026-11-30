@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-29 | 大模型：Doubao（豆包）
+  知识库管理（功能 2）：上传 TXT / MD / PDF 文件，解析切分后构建 RAG 专属问答
+  后端接口：POST /api/kb/upload、GET /api/kb/documents、DELETE /api/kb/documents/:id、POST /api/kb/ask
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库管理（RAG）| 星云科技 · 全栈信息门户</title>
+  <link rel="icon" type="image/svg+xml" href="/images/Cheney_favicon.svg">
+  <link rel="stylesheet" href="css/Cheney_style.css">
+</head>
+<body>
+  <div class="Cheney_page">
+    <header class="Cheney_topbar">
+      <a class="Cheney_brand" href="index.html">
+        <span class="Cheney_brandDot"></span>
+        星云科技 · 全栈信息门户
+      </a>
+      <nav class="Cheney_navLinks">
+        <a class="Cheney_navLink" href="index.html">首页</a>
+        <a class="Cheney_navLink" href="database.html">数据库测试</a>
+        <a class="Cheney_navLink" href="news-list.html">科技新闻</a>
+        <a class="Cheney_navLink" href="gallery.html">图文列表</a>
+        <a class="Cheney_navLink" href="chat.html">AI 聊天</a>
+        <a class="Cheney_navLink Cheney_active" href="knowledge.html">知识库</a>
+        <a class="Cheney_navLink" href="harness.html">结构化抽取</a>
+        <a class="Cheney_navLink" href="news-ai.html">AI 摘要</a>
+      </nav>
+    </header>
+
+    <div class="Cheney_sectionHead">
+      <div>
+        <h2 class="Cheney_sectionTitle">知识库管理（RAG）</h2>
+        <p class="Cheney_sectionDesc">上传本地 TXT / MD / PDF 文件，后端解析正文并切分为知识块；提问时先检索知识块，再把命中资料交给大模型作答</p>
+      </div>
+      <div class="Cheney_apiMeta">
+        <span class="Cheney_pill" id="Cheney_kbBadge">知识库加载中…</span>
+      </div>
+    </div>
+
+    <div class="Cheney_apiBar">
+      <span class="Cheney_apiLabel">后端接口</span>
+      <a class="Cheney_apiLink" href="/api/kb/documents" target="_blank" rel="noopener">GET /api/kb/documents</a>
+      <a class="Cheney_apiLink" href="/api/kb/ask" target="_blank" rel="noopener">POST /api/kb/ask</a>
+      <span class="Cheney_monoText">上传字段名：file</span>
+    </div>
+
+    <div class="Cheney_aiGrid">
+      <div class="Cheney_colStack">
+        <!-- 上传模块 -->
+        <section class="Cheney_card">
+          <h3 class="Cheney_sectionTitle" style="font-size:18px;">1. 知识库文件上传</h3>
+          <p class="Cheney_sectionDesc" style="margin-top:6px;">支持 .txt / .md / .pdf，单个文件不超过 10MB；上传后自动解析、清洗并切分知识块。</p>
+
+          <div class="Cheney_dropZone" id="Cheney_dropZone" style="margin-top:16px;">
+            <strong>点击选择文件，或把文件拖到这里</strong>
+            <span>文本类文件直接解析；PDF 会提取可复制的文字层</span>
+          </div>
+          <input type="file" id="Cheney_fileInput" accept=".txt,.md,.pdf" style="display:none;">
+          <p class="Cheney_hint" id="Cheney_uploadStatus">尚未上传文件</p>
+
+          <div class="Cheney_toolbarRow" style="margin-top:14px;">
+            <span class="Cheney_metaText Cheney_grow" id="Cheney_docCountText">文档 0 个</span>
+            <button class="Cheney_btn Cheney_btnGhost" id="Cheney_refreshDocs" type="button">刷新列表</button>
+          </div>
+
+          <div class="Cheney_docList" id="Cheney_docList"></div>
+        </section>
+
+        <!-- 提问模块 -->
+        <section class="Cheney_card">
+          <h3 class="Cheney_sectionTitle" style="font-size:18px;">2. 基于知识库提问</h3>
+          <p class="Cheney_sectionDesc" style="margin-top:6px;">先做本地检索（中文二元组 + 英文词匹配），再把最相关的知识块交给硅基流动大模型作答。</p>
+
+          <textarea class="Cheney_textarea" id="Cheney_kbQuestion" rows="3" style="margin-top:14px;width:100%;" placeholder="例如：企业版和专业版有什么区别？售后退款政策是什么？"></textarea>
+
+          <div class="Cheney_chatChips" style="margin-top:12px;">
+            <button class="Cheney_chip" type="button">售后退款政策是什么？</button>
+            <button class="Cheney_chip" type="button">企业版和专业版有什么区别？</button>
+            <button class="Cheney_chip" type="button">开发者如何获取 API Token？</button>
+          </div>
+
+          <div class="Cheney_formActions" style="margin-top:16px;">
+            <button class="Cheney_btn" id="Cheney_askBtn" type="button">检索并回答</button>
+            <span class="Cheney_metaText" id="Cheney_askStatus">就绪</span>
+          </div>
+
+          <div class="Cheney_answerBox" id="Cheney_answerBox" style="display:none;margin-top:16px;"></div>
+          <div id="Cheney_refList" style="margin-top:12px;"></div>
+        </section>
+      </div>
+
+      <div class="Cheney_colStack">
+        <div class="Cheney_card">
+          <div class="Cheney_kpiGrid">
+            <div class="Cheney_kpi"><div class="Cheney_kpiKey">文档数量</div><div class="Cheney_kpiValue" id="Cheney_kpiDocs">0</div></div>
+            <div class="Cheney_kpi"><div class="Cheney_kpiKey">知识块</div><div class="Cheney_kpiValue" id="Cheney_kpiChunks">0</div></div>
+            <div class="Cheney_kpi"><div class="Cheney_kpiKey">最高匹配度</div><div class="Cheney_kpiValue" id="Cheney_kpiScore">--</div></div>
+            <div class="Cheney_kpi"><div class="Cheney_kpiKey">耗时</div><div class="Cheney_kpiValue" id="Cheney_kpiCost">--</div></div>
+          </div>
+        </div>
+
+        <div class="Cheney_jsonPanel" style="margin-top:0;">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">检索结果 <span>本地匹配</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_retrievalJson">// 提问后显示命中的知识块、匹配度与知识库规模</pre>
+        </div>
+
+        <div class="Cheney_jsonPanel" style="margin-top:0;">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">发送给大模型的数据 <span>POST /api/kb/ask</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_kbReqJson">// 提问后显示实际请求体（system + 参考资料 + 问题）</pre>
+        </div>
+
+        <div class="Cheney_jsonPanel" style="margin-top:0;">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">从大模型接收到的数据 <span>JSON</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_kbRespJson">// 提问后显示模型返回的完整 JSON</pre>
+        </div>
+      </div>
+    </div>
+
+    <footer class="Cheney_footer">
+      <span><strong>李浩宇</strong> · 24001010419 · 知识库管理（RAG）</span>
+      <span>文档与分块存储于 Cheney_kb_document / Cheney_kb_chunk</span>
+    </footer>
+  </div>
+
+  <script src="js/Cheney_knowledge.js"></script>
+</body>
+</html>

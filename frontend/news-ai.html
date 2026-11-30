@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--
+  姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-29 | 大模型：Doubao（豆包）
+  自选题（功能 4）：科技新闻智能摘要
+  业务场景：编辑在门户中选中一条科技新闻，由大模型生成摘要、要点、关键词、实体、阅读时长与目标读者
+  后端接口：POST /api/news-ai/summarize（数据来源 GET /api/news）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 新闻摘要 | 星云科技 · 全栈信息门户</title>
+  <link rel="icon" type="image/svg+xml" href="/images/Cheney_favicon.svg">
+  <link rel="stylesheet" href="css/Cheney_style.css">
+</head>
+<body>
+  <div class="Cheney_page">
+    <header class="Cheney_topbar">
+      <a class="Cheney_brand" href="index.html">
+        <span class="Cheney_brandDot"></span>
+        星云科技 · 全栈信息门户
+      </a>
+      <nav class="Cheney_navLinks">
+        <a class="Cheney_navLink" href="index.html">首页</a>
+        <a class="Cheney_navLink" href="database.html">数据库测试</a>
+        <a class="Cheney_navLink" href="news-list.html">科技新闻</a>
+        <a class="Cheney_navLink" href="gallery.html">图文列表</a>
+        <a class="Cheney_navLink" href="chat.html">AI 聊天</a>
+        <a class="Cheney_navLink" href="knowledge.html">知识库</a>
+        <a class="Cheney_navLink" href="harness.html">结构化抽取</a>
+        <a class="Cheney_navLink Cheney_active" href="news-ai.html">AI 摘要</a>
+      </nav>
+    </header>
+
+    <div class="Cheney_sectionHead">
+      <div>
+        <h2 class="Cheney_sectionTitle">科技新闻智能摘要</h2>
+        <p class="Cheney_sectionDesc">基于 LLM API 的自选题：把门户里的科技新闻转成摘要、要点、关键词、实体与阅读时长，直接用于新闻卡片与推荐位</p>
+      </div>
+      <div class="Cheney_apiMeta">
+        <span class="Cheney_pill" id="Cheney_newsAiBadge">等待选择新闻</span>
+      </div>
+    </div>
+
+    <div class="Cheney_card">
+      <div class="Cheney_formGrid">
+        <div>
+          <div class="Cheney_kpiKey">业务场景</div>
+          <p class="Cheney_sectionDesc" style="margin-top:6px;">编辑在后台选中一条科技新闻，一键生成可上架的结构化摘要，缩短门户新闻卡片的加工时间。</p>
+        </div>
+        <div>
+          <div class="Cheney_kpiKey">功能边界</div>
+          <p class="Cheney_sectionDesc" style="margin-top:6px;">只做阅读辅助与结构化，不判断新闻真伪，不补充原文之外的事实；分析结果需编辑确认后使用。</p>
+        </div>
+        <div>
+          <div class="Cheney_kpiKey">交互流程</div>
+          <p class="Cheney_sectionDesc" style="margin-top:6px;">选择新闻 → POST /api/news-ai/summarize → 大模型返回 JSON → 后端校验字段 → 页面展示结构化结果与原始收发数据。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="Cheney_apiBar" style="margin-top:20px;">
+      <span class="Cheney_apiLabel">后端接口</span>
+      <a class="Cheney_apiLink" href="/api/news" target="_blank" rel="noopener">GET /api/news</a>
+      <a class="Cheney_apiLink" href="/api/news-ai/summarize" target="_blank" rel="noopener">POST /api/news-ai/summarize</a>
+    </div>
+
+    <div class="Cheney_aiGrid">
+      <div class="Cheney_colStack">
+        <section class="Cheney_card">
+          <div class="Cheney_toolbarRow">
+            <h3 class="Cheney_sectionTitle Cheney_grow" style="font-size:18px;">1. 选择新闻</h3>
+            <button class="Cheney_btn Cheney_btnGhost" id="Cheney_refreshNews" type="button">刷新</button>
+          </div>
+          <p class="Cheney_sectionDesc" style="margin-top:6px;">新闻数据来自 MySQL 的 Cheney_news 表，共 8 条测试数据。</p>
+          <div class="Cheney_pickList" id="Cheney_newsList" style="margin-top:14px;">
+            <div class="Cheney_metaText">加载中…</div>
+          </div>
+          <div class="Cheney_formActions" style="margin-top:16px;">
+            <button class="Cheney_btn" id="Cheney_summarizeBtn" type="button">生成智能摘要</button>
+            <span class="Cheney_metaText" id="Cheney_newsAiStatus">就绪</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="Cheney_colStack">
+        <section class="Cheney_card">
+          <div class="Cheney_toolbarRow">
+            <h3 class="Cheney_sectionTitle Cheney_grow" style="font-size:18px;">结构化摘要结果</h3>
+            <span class="Cheney_pill" id="Cheney_newsAiFlag">尚未生成</span>
+          </div>
+
+          <div id="Cheney_newsAiEmpty" class="Cheney_state" style="padding:38px 18px;margin-top:16px;">
+            选择左侧新闻并点击「生成智能摘要」
+          </div>
+
+          <div id="Cheney_newsAiResult" style="display:none;margin-top:16px;">
+            <div class="Cheney_kpiGrid">
+              <div class="Cheney_kpi"><div class="Cheney_kpiKey">新闻分类</div><div class="Cheney_kpiValue" id="Cheney_newsCategory">--</div></div>
+              <div class="Cheney_kpi"><div class="Cheney_kpiKey">情感倾向</div><div class="Cheney_kpiValue" id="Cheney_newsSentiment">--</div></div>
+              <div class="Cheney_kpi"><div class="Cheney_kpiKey">阅读时长</div><div class="Cheney_kpiValue" id="Cheney_newsReading">--</div></div>
+              <div class="Cheney_kpi"><div class="Cheney_kpiKey">分析耗时</div><div class="Cheney_kpiValue" id="Cheney_newsCost">--</div></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">摘要</div>
+              <div class="Cheney_answerBox" id="Cheney_newsSummary" style="margin-top:6px;"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">核心要点（key_points）</div>
+              <ul class="Cheney_bulletList" id="Cheney_newsPoints" style="margin-top:6px;"></ul>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">关键词</div>
+              <div class="Cheney_tagList" id="Cheney_newsKeywords" style="margin-top:6px;"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">实体（entities）</div>
+              <div id="Cheney_newsEntities" style="margin-top:6px;"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">目标读者</div>
+              <div class="Cheney_metaText" id="Cheney_newsAudience" style="margin-top:4px;"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">字段校验</div>
+              <ul class="Cheney_issueList" id="Cheney_newsIssues"></ul>
+            </div>
+          </div>
+        </section>
+
+        <div class="Cheney_jsonPanel" style="margin-top:0;">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">发送给大模型的数据 <span>POST /api/news-ai/summarize</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_newsReqJson">// 生成后显示实际请求体（system + 结构 + 新闻正文）</pre>
+        </div>
+
+        <div class="Cheney_jsonPanel" style="margin-top:0;">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">从大模型接收到的数据 <span>JSON</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_newsRespJson">// 生成后显示模型返回的完整 JSON</pre>
+        </div>
+      </div>
+    </div>
+
+    <footer class="Cheney_footer">
+      <span><strong>李浩宇</strong> · 24001010419 · 自选题：科技新闻智能摘要</span>
+      <span>业务场景 / 功能边界 / 交互流程已在本页说明</span>
+    </footer>
+  </div>
+
+  <script src="js/Cheney_newsAi.js"></script>
+</body>
+</html>

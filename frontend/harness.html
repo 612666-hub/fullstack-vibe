@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+  姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-29 | 大模型：Doubao（豆包）
+  Harness Engineering（功能 3）：商业评论情感分类 + 实体抽取，输出结构化 JSON
+  后端接口：GET /api/harness/schema（先设计结构）、POST /api/harness/analyze（提示词 + 解析校验）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>结构化抽取 | 星云科技 · 全栈信息门户</title>
+  <link rel="icon" type="image/svg+xml" href="/images/Cheney_favicon.svg">
+  <link rel="stylesheet" href="css/Cheney_style.css">
+</head>
+<body>
+  <div class="Cheney_page">
+    <header class="Cheney_topbar">
+      <a class="Cheney_brand" href="index.html">
+        <span class="Cheney_brandDot"></span>
+        星云科技 · 全栈信息门户
+      </a>
+      <nav class="Cheney_navLinks">
+        <a class="Cheney_navLink" href="index.html">首页</a>
+        <a class="Cheney_navLink" href="database.html">数据库测试</a>
+        <a class="Cheney_navLink" href="news-list.html">科技新闻</a>
+        <a class="Cheney_navLink" href="gallery.html">图文列表</a>
+        <a class="Cheney_navLink" href="chat.html">AI 聊天</a>
+        <a class="Cheney_navLink" href="knowledge.html">知识库</a>
+        <a class="Cheney_navLink Cheney_active" href="harness.html">结构化抽取</a>
+        <a class="Cheney_navLink" href="news-ai.html">AI 摘要</a>
+      </nav>
+    </header>
+
+    <div class="Cheney_sectionHead">
+      <div>
+        <h2 class="Cheney_sectionTitle">Harness Engineering · 结构化抽取</h2>
+        <p class="Cheney_sectionDesc">商业评论 → 情感分类 + 维度情感 + 实体抽取 → 严格结构化 JSON；先设计返回结构，再写提示词，最后做解析与字段校验</p>
+      </div>
+      <div class="Cheney_apiMeta">
+        <span class="Cheney_pill" id="Cheney_harnessBadge">等待分析</span>
+      </div>
+    </div>
+
+    <div class="Cheney_apiBar">
+      <span class="Cheney_apiLabel">后端接口</span>
+      <a class="Cheney_apiLink" href="/api/harness/schema" target="_blank" rel="noopener">GET /api/harness/schema</a>
+      <a class="Cheney_apiLink" href="/api/harness/analyze" target="_blank" rel="noopener">POST /api/harness/analyze</a>
+      <span class="Cheney_monoText">重试机制：首次输出无法解析 JSON 时自动用严格提示词重试一次</span>
+    </div>
+
+    <div class="Cheney_aiGrid">
+      <div class="Cheney_colStack">
+        <section class="Cheney_card">
+          <h3 class="Cheney_sectionTitle" style="font-size:18px;">1. 输入商业评论</h3>
+          <p class="Cheney_sectionDesc" style="margin-top:6px;">支持好评、差评、混合评价；单条建议不超过 4000 字。可点击示例快速填入。</p>
+
+          <textarea class="Cheney_textarea" id="Cheney_reviewInput" rows="8" style="margin-top:14px;width:100%;" placeholder="粘贴一条商品或服务评论，例如：降噪效果很好，地铁里几乎听不到报站声，但充电盒放裤兜有点硌。"></textarea>
+
+          <div class="Cheney_chatChips" style="margin-top:12px;">
+            <button class="Cheney_chip" type="button" data-sample="positive">填入好评示例</button>
+            <button class="Cheney_chip" type="button" data-sample="negative">填入差评示例</button>
+            <button class="Cheney_chip" type="button" data-sample="mixed">填入混合评价</button>
+          </div>
+
+          <div class="Cheney_formActions" style="margin-top:16px;">
+            <button class="Cheney_btn" id="Cheney_analyzeBtn" type="button">开始抽取</button>
+            <span class="Cheney_metaText" id="Cheney_harnessStatus">就绪</span>
+          </div>
+        </section>
+
+        <section class="Cheney_card">
+          <h3 class="Cheney_sectionTitle" style="font-size:18px;">2. 先设计的 JSON 结构</h3>
+          <p class="Cheney_sectionDesc" style="margin-top:6px;">结构来自后端常量 Cheney_REVIEW_SCHEMA，页面与提示词共用同一份定义，避免前后不一致。</p>
+          <div class="Cheney_jsonPanel" style="margin-top:14px;">
+            <div class="Cheney_jsonHead">
+              <span class="Cheney_jsonTitle">返回结构 <span>JSON Schema</span></span>
+            </div>
+            <pre class="Cheney_jsonPre" id="Cheney_schemaJson">// 加载中…</pre>
+          </div>
+        </section>
+      </div>
+
+      <div class="Cheney_colStack">
+        <section class="Cheney_card">
+          <div class="Cheney_toolbarRow">
+            <h3 class="Cheney_sectionTitle Cheney_grow" style="font-size:18px;">结构化结果</h3>
+            <span class="Cheney_pill" id="Cheney_reviewFlag">尚未分析</span>
+          </div>
+
+          <div id="Cheney_resultEmpty" class="Cheney_state" style="padding:38px 18px;margin-top:16px;">
+            输入评论后点击「开始抽取」，这里会展示情感、维度、实体与校验结果
+          </div>
+
+          <div id="Cheney_resultBox" style="display:none;margin-top:16px;">
+            <div class="Cheney_sentimentHero">
+              <div>
+                <div class="Cheney_kpiKey">整体情感</div>
+                <div class="Cheney_sentimentValue" id="Cheney_sentimentValue">--</div>
+              </div>
+              <div class="Cheney_meter">
+                <div class="Cheney_meterLabel"><span>情感得分（-1 ~ 1）</span><span id="Cheney_scoreText">0</span></div>
+                <div class="Cheney_meterTrack"><div class="Cheney_meterFill" id="Cheney_scoreFill"></div></div>
+              </div>
+              <div class="Cheney_meter">
+                <div class="Cheney_meterLabel"><span>置信度</span><span id="Cheney_confidenceText">0</span></div>
+                <div class="Cheney_meterTrack"><div class="Cheney_meterFill" id="Cheney_confidenceFill"></div></div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">一句话摘要</div>
+              <div class="Cheney_answerBox" id="Cheney_summaryBox" style="margin-top:6px;"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">评论维度（aspects）</div>
+              <div id="Cheney_aspectList"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">实体抽取（entities）</div>
+              <div id="Cheney_entityBox"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">关键词</div>
+              <div class="Cheney_tagList" id="Cheney_keywordList"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">风险标签</div>
+              <div class="Cheney_tagList" id="Cheney_riskList"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="Cheney_kpiKey">解析校验</div>
+              <ul class="Cheney_issueList" id="Cheney_issueList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <div class="Cheney_jsonPanel" style="margin-top:0;">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">发送给大模型的数据 <span>POST /api/harness/analyze</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_harnessReqJson">// 分析后显示实际请求体（system + 结构说明 + 评论）</pre>
+        </div>
+
+        <div class="Cheney_jsonPanel" style="margin-top:0;">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">从大模型接收到的数据 <span>JSON</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_harnessRespJson">// 分析后显示模型返回的完整 JSON</pre>
+        </div>
+
+        <div class="Cheney_jsonPanel" style="margin-top:0;">
+          <div class="Cheney_jsonHead">
+            <span class="Cheney_jsonTitle">解析后的结构化数据 <span>parsed</span></span>
+          </div>
+          <pre class="Cheney_jsonPre" id="Cheney_parsedJson">// 校验与修复后的最终 JSON</pre>
+        </div>
+      </div>
+    </div>
+
+    <footer class="Cheney_footer">
+      <span><strong>李浩宇</strong> · 24001010419 · Harness Engineering（结构化抽取）</span>
+      <span>提示词约束 + 容错 JSON 解析 + 字段校验修复 + 失败自动重试</span>
+    </footer>
+  </div>
+
+  <script src="js/Cheney_harness.js"></script>
+</body>
+</html>

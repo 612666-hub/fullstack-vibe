@@ -1,0 +1,22 @@
+{
+  "name": "cheney-fullstack-vibe",
+  "version": "1.0.0",
+  "description": "星云科技全栈信息门户后端 | 姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-23 | 大模型：Doubao",
+  "main": "app.js",
+  "author": "李浩宇",
+  "studentId": "24001010419",
+  "createTime": "2026-11-23",
+  "model": "Doubao",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.5",
+    "pdf-parse": "^2.4.5"
+  }
+}

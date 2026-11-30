@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-23 | 大模型：Doubao（豆包）
+  步骤 5：科技新闻列表页，数据来自 Cheney_news 表，页面显示接口链接与接口数据
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>科技新闻列表 | 星云科技 · 全栈信息门户</title>
+  <link rel="icon" type="image/svg+xml" href="/images/Cheney_favicon.svg">
+  <link rel="stylesheet" href="css/Cheney_style.css">
+</head>
+<body>
+  <div class="Cheney_page">
+    <header class="Cheney_topbar">
+      <a class="Cheney_brand" href="index.html">
+        <span class="Cheney_brandDot"></span>
+        星云科技 · 全栈信息门户
+      </a>
+      <nav class="Cheney_navLinks">
+        <a class="Cheney_navLink" href="index.html">首页</a>
+        <a class="Cheney_navLink" href="database.html">数据库测试</a>
+        <a class="Cheney_navLink Cheney_active" href="news-list.html">科技新闻</a>
+        <a class="Cheney_navLink" href="gallery.html">图文列表</a>
+        <a class="Cheney_navLink" href="chat.html">AI 聊天</a>
+        <a class="Cheney_navLink" href="knowledge.html">知识库</a>
+        <a class="Cheney_navLink" href="harness.html">结构化抽取</a>
+        <a class="Cheney_navLink" href="news-ai.html">AI 摘要</a>
+      </nav>
+    </header>
+
+    <div class="Cheney_sectionHead">
+      <div>
+        <h2 class="Cheney_sectionTitle">科技新闻列表</h2>
+        <p class="Cheney_sectionDesc">数据表 Cheney_news · 后端接口 GET /api/news · 8 条真实业务测试数据</p>
+      </div>
+      <div class="Cheney_apiMeta">
+        <span id="Cheney_totalBadge">共 -- 条</span>
+      </div>
+    </div>
+
+    <div class="Cheney_apiBar">
+      <span class="Cheney_apiLabel">后端接口</span>
+      <a class="Cheney_apiLink" id="Cheney_apiLink" href="/api/news" target="_blank" rel="noopener">http://localhost:8419/api/news</a>
+      <button class="Cheney_btn Cheney_btnGhost" id="Cheney_reloadBtn" type="button">重新加载</button>
+    </div>
+
+    <!-- 加载状态 -->
+    <div class="Cheney_state" id="Cheney_loading">
+      <div class="Cheney_spinner"></div>
+      <span>正在请求 /api/news 并渲染数据…</span>
+    </div>
+
+    <!-- 新闻列表 -->
+    <main class="Cheney_newsList" id="Cheney_newsList"></main>
+
+    <!-- 接口返回数据 -->
+    <div class="Cheney_jsonPanel">
+      <div class="Cheney_jsonHead">
+        <span class="Cheney_jsonTitle">接口返回数据 <span>GET /api/news</span></span>
+        <span class="Cheney_metaText" id="Cheney_respMeta">等待请求</span>
+      </div>
+      <pre class="Cheney_jsonPre" id="Cheney_jsonOutput">// 请求完成后显示接口返回的完整 JSON</pre>
+    </div>
+
+    <footer class="Cheney_footer">
+      <span><strong>李浩宇</strong> · 24001010419 · 科技新闻列表</span>
+      <span>数据来源：MySQL cheney_fullstack.Cheney_news</span>
+    </footer>
+  </div>
+
+  <script src="js/Cheney_news.js"></script>
+</body>
+</html>

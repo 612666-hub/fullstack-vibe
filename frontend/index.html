@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+  姓名：李浩宇 | 学号：24001010419 | 时间：2026-11-23 | 大模型：Doubao（豆包）
+  项目名称：星云科技 · 全栈信息门户 ｜ 项目类别：自选
+  首页：个人信息 + 全部页面导航 + Canvas 粒子背景动画
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>星云科技 · 全栈信息门户 | 李浩宇 24001010419</title>
+  <link rel="icon" type="image/svg+xml" href="/images/Cheney_favicon.svg">
+  <link rel="stylesheet" href="css/Cheney_style.css">
+</head>
+<body>
+  <!-- Canvas 背景动画 -->
+  <canvas id="Cheney_canvas"></canvas>
+
+  <div class="Cheney_page">
+    <!-- 顶部导航 -->
+    <header class="Cheney_topbar">
+      <a class="Cheney_brand" href="index.html">
+        <span class="Cheney_brandDot"></span>
+        星云科技 · 全栈信息门户
+      </a>
+      <nav class="Cheney_navLinks">
+        <a class="Cheney_navLink Cheney_active" href="index.html">首页</a>
+        <a class="Cheney_navLink" href="database.html">数据库测试</a>
+        <a class="Cheney_navLink" href="news-list.html">科技新闻</a>
+        <a class="Cheney_navLink" href="gallery.html">图文列表</a>
+        <a class="Cheney_navLink" href="chat.html">AI 聊天</a>
+        <a class="Cheney_navLink" href="knowledge.html">知识库</a>
+        <a class="Cheney_navLink" href="harness.html">结构化抽取</a>
+        <a class="Cheney_navLink" href="news-ai.html">AI 摘要</a>
+      </nav>
+    </header>
+
+    <!-- 主视觉 -->
+    <section class="Cheney_hero">
+      <span class="Cheney_heroTag">VIBE CODING · 原生前端 + Node/Express + MySQL</span>
+      <h1 class="Cheney_heroTitle">星云科技 · 全栈信息门户</h1>
+      <p class="Cheney_heroDesc">
+        零第三方库、零框架、零 CDN 的原生全栈项目：前端 Canvas 粒子动效与信息门户，
+        后端 Express RESTful 接口，数据落在 MySQL 数据表里，从连接测试到新闻与图文列表一气贯通。
+      </p>
+
+      <div class="Cheney_profile">
+        <div class="Cheney_profileItem">
+          <span class="Cheney_profileKey">姓 名</span>
+          <span class="Cheney_profileValue Cheney_accent">李浩宇</span>
+        </div>
+        <div class="Cheney_profileItem">
+          <span class="Cheney_profileKey">学 号</span>
+          <span class="Cheney_profileValue">24001010419</span>
+        </div>
+        <div class="Cheney_profileItem">
+          <span class="Cheney_profileKey">项目名称</span>
+          <span class="Cheney_profileValue">星云科技 · 全栈信息门户</span>
+        </div>
+        <div class="Cheney_profileItem">
+          <span class="Cheney_profileKey">项目类别</span>
+          <span class="Cheney_profileValue">自选</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页面导航 -->
+    <div class="Cheney_sectionHead">
+      <div>
+        <h2 class="Cheney_sectionTitle">页面导航</h2>
+        <p class="Cheney_sectionDesc">点击卡片进入各功能页面，所有已完成页面均已登记在此</p>
+      </div>
+      <p class="Cheney_sectionDesc">共 7 个功能页面 · 17 个后端接口</p>
+    </div>
+
+    <main class="Cheney_navGrid">
+      <a class="Cheney_navCard" href="database.html">
+        <span class="Cheney_navIndex">STEP 04 · DATABASE</span>
+        <h3 class="Cheney_navCardTitle">数据库连接测试</h3>
+        <p class="Cheney_navCardDesc">输入用户名与密码，实时连接 MySQL，成功与失败均有明确提示，默认 root / root。</p>
+        <span class="Cheney_navCardPath">/database.html → POST /api/database/test</span>
+      </a>
+
+      <a class="Cheney_navCard" href="news-list.html">
+        <span class="Cheney_navIndex">STEP 05 · NEWS</span>
+        <h3 class="Cheney_navCardTitle">科技新闻列表</h3>
+        <p class="Cheney_navCardDesc">读取 Cheney_news 表中的科技新闻，页面展示接口链接、接口返回的原始数据与渲染结果。</p>
+        <span class="Cheney_navCardPath">/news-list.html → GET /api/news</span>
+      </a>
+
+      <a class="Cheney_navCard" href="gallery.html">
+        <span class="Cheney_navIndex">STEP 06 · GALLERY</span>
+        <h3 class="Cheney_navCardTitle">图文列表</h3>
+        <p class="Cheney_navCardDesc">读取 Cheney_gallery 表中的图文数据，卡片式图片网格展示，配图由项目自行创建。</p>
+        <span class="Cheney_navCardPath">/gallery.html → GET /api/gallery</span>
+      </a>
+
+      <a class="Cheney_navCard" href="chat.html">
+        <span class="Cheney_navIndex">STEP 07 · AI CHAT</span>
+        <h3 class="Cheney_navCardTitle">AI 聊天</h3>
+        <p class="Cheney_navCardDesc">接入硅基流动大模型（DeepSeek-V4-Flash），多轮对话、会话历史存入 MySQL，过长历史自动压缩为摘要。</p>
+        <span class="Cheney_navCardPath">/chat.html → POST /api/chat</span>
+      </a>
+
+      <a class="Cheney_navCard" href="knowledge.html">
+        <span class="Cheney_navIndex">STEP 08 · RAG</span>
+        <h3 class="Cheney_navCardTitle">知识库管理</h3>
+        <p class="Cheney_navCardDesc">上传本地 TXT / MD / PDF 文件，后端解析切分知识块；提问时先检索命中资料，再由大模型基于资料回答。</p>
+        <span class="Cheney_navCardPath">/knowledge.html → POST /api/kb/upload</span>
+      </a>
+
+      <a class="Cheney_navCard" href="harness.html">
+        <span class="Cheney_navIndex">STEP 09 · HARNESS</span>
+        <h3 class="Cheney_navCardTitle">结构化抽取</h3>
+        <p class="Cheney_navCardDesc">商业评论情感分类与实体抽取：先设计 JSON 结构，再用提示词约束输出，最后做解析校验与自动重试。</p>
+        <span class="Cheney_navCardPath">/harness.html → POST /api/harness/analyze</span>
+      </a>
+
+      <a class="Cheney_navCard" href="news-ai.html">
+        <span class="Cheney_navIndex">STEP 10 · NEWS AI</span>
+        <h3 class="Cheney_navCardTitle">科技新闻智能摘要</h3>
+        <p class="Cheney_navCardDesc">自选题：选中门户中的科技新闻，一键生成摘要、要点、关键词、实体、阅读时长与目标读者。</p>
+        <span class="Cheney_navCardPath">/news-ai.html → POST /api/news-ai/summarize</span>
+      </a>
+    </main>
+
+    <footer class="Cheney_footer">
+      <span><strong>李浩宇</strong> · 24001010419 · 星云科技 · 全栈信息门户</span>
+      <span>Node.js + Express · 端口 8419 · MySQL 8.0 · 原生 HTML/CSS/JS</span>
+    </footer>
+  </div>
+
+  <script src="js/Cheney_index.js"></script>
+</body>
+</html>
